@@ -1,0 +1,111 @@
+server:
+  port: 8083
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+spring:
+  application:
+    name: travel-manager-agent
+  config:
+    import: optional:file:../.env[.properties],optional:file:.env[.properties]
+  elasticsearch:
+    uris: ${ELASTICSEARCH_URIS:http://localhost:9200}
+    username: ${ELASTICSEARCH_USERNAME:}
+    password: ${ELASTICSEARCH_PASSWORD:}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: ${REDIS_DATABASE:0}
+      timeout: ${REDIS_TIMEOUT:3s}
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${DB_URL:jdbc:mysql://localhost:3306/travel?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    hikari:
+      pool-name: TravelHikariPool
+      minimum-idle: ${DB_POOL_MIN_IDLE:2}
+      maximum-pool-size: ${DB_POOL_MAX_SIZE:10}
+      connection-timeout: ${DB_CONNECTION_TIMEOUT:30000}
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: ${MYBATIS_LOG_IMPL:org.apache.ibatis.logging.nologging.NoLoggingImpl}
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+
+agentscope:
+  dashscope:
+    api-key: ${DASHSCOPE_API_KEY:}
+
+travel:
+  model:
+    name: ${DASHSCOPE_MODEL:qwen-plus}
+  intent-routing:
+    enabled: ${TRAVEL_INTENT_ROUTING_ENABLED:true}
+    llm-enabled: ${TRAVEL_INTENT_ROUTING_LLM_ENABLED:true}
+    model: ${TRAVEL_INTENT_ROUTING_MODEL:${travel.model.name}}
+    min-confidence: ${TRAVEL_INTENT_ROUTING_MIN_CONFIDENCE:0.65}
+  planning-state:
+    enabled: ${TRAVEL_PLANNING_STATE_ENABLED:true}
+    llm-enabled: ${TRAVEL_PLANNING_STATE_LLM_ENABLED:true}
+    model: ${TRAVEL_PLANNING_STATE_MODEL:${travel.model.name}}
+    max-preferences: ${TRAVEL_PLANNING_STATE_MAX_PREFERENCES:20}
+    max-constraints: ${TRAVEL_PLANNING_STATE_MAX_CONSTRAINTS:20}
+  conversation-summary:
+    enabled: ${CONVERSATION_SUMMARY_ENABLED:true}
+    window-size: ${CONVERSATION_SUMMARY_WINDOW_SIZE:20}
+    model: ${CONVERSATION_SUMMARY_MODEL:${travel.model.name}}
+    max-summary-chars: ${CONVERSATION_SUMMARY_MAX_CHARS:4000}
+  frontend:
+    origin: ${FRONTEND_ORIGIN:http://localhost:5173}
+  auth:
+    secret: ${AUTH_TOKEN_SECRET:dev-only-change-this-auth-token-secret-32-chars-minimum}
+    token-validity: ${AUTH_TOKEN_VALIDITY:12h}
+    cookie-secure: ${AUTH_COOKIE_SECURE:false}
+  guide:
+    elasticsearch-enabled: ${GUIDE_ELASTICSEARCH_ENABLED:true}
+    index-name: ${GUIDE_ELASTICSEARCH_INDEX:travel_guides_v1}
+  profile:
+    elasticsearch-enabled: ${PROFILE_ELASTICSEARCH_ENABLED:true}
+    index-name: ${PROFILE_ELASTICSEARCH_INDEX:travel_user_profile_memories_v1}
+    embedding:
+      enabled: ${PROFILE_EMBEDDING_ENABLED:true}
+      base-url: ${PROFILE_EMBEDDING_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode/v1}
+      model: ${PROFILE_EMBEDDING_MODEL:text-embedding-v3}
+      dimensions: ${PROFILE_EMBEDDING_DIMENSIONS:1024}
+      timeout: ${PROFILE_EMBEDDING_TIMEOUT:10s}
+    extraction:
+      min-confidence: ${PROFILE_EXTRACTION_MIN_CONFIDENCE:0.7}
+  train:
+    mcp-enabled: ${TRAIN_TICKET_MCP_ENABLED:true}
+    mcp-initialization-timeout: ${TRAIN_TICKET_MCP_INITIALIZATION_TIMEOUT:120s}
+  flight:
+    mcp-enabled: ${FLIGHT_TICKET_MCP_ENABLED:true}
+    api-key: ${VARIFLIGHT_API_KEY:}
+    mcp-initialization-timeout: ${FLIGHT_TICKET_MCP_INITIALIZATION_TIMEOUT:120s}
+  hotel:
+    mcp-initialization-timeout: ${HOTEL_MCP_INITIALIZATION_TIMEOUT:120s}
+
+amap:
+  api-key: ${AMAP_MAPS_API_KEY:}
+  mcp-transport: ${AMAP_MCP_TRANSPORT:http}
+  mcp-initialization-timeout: ${AMAP_MCP_INITIALIZATION_TIMEOUT:120s}
+  js-api-key: ${AMAP_JS_API_KEY:}
+  js-security-code: ${AMAP_JS_SECURITY_CODE:}
+
+logging:
+  charset:
+    console: UTF-8
+    file: UTF-8
+  level:
+    io.agentscope: INFO
+    com.travel: INFO

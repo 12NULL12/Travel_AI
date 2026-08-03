@@ -1,0 +1,26 @@
+# Environment variables
+.env
+
+# Maven build output
+target/
+*.jar
+*.war
+*.ear
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Maven local repository
+.m2repo/
+
+# Log files
+*.log
+build*.log

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.travel</groupId>
+        <artifactId>multi-agent-travel</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>travel-flight-ticket-agent</artifactId>
+    <name>travel-flight-ticket-agent</name>
+    <description>可嵌入的飞常准航班票务查询模块</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.travel</groupId>
+            <artifactId>travel-agent-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.travel</groupId>
+            <artifactId>travel-commons</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-context</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+        </dependency>
+    </dependencies>
+</project>
